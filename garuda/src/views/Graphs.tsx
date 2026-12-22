@@ -9,17 +9,19 @@ const two = [
 
 export default function Graphs({ model, className }: ViewProps<'server.graphs'>) {
     const { live, windowMs } = model;
+    const cpu = model.cpu.points.at(-1)?.value ?? 0;
+    const memory = model.memory.points.at(-1)?.value ?? 0;
 
     return (
-        <div className={cn('grid grid-cols-1 gap-4 md:grid-cols-2', className)}>
-            <ChartCard title='Beban CPU'>
+        <div className={cn('grid grid-cols-2 gap-3', className)}>
+            <ChartCard title={`CPU ${cpu.toFixed(1)}%`}>
                 <AreaChart data={model.cpu.points} series={one} live={live} windowMs={windowMs} suggestedMax={model.cpu.limit} tickFormatter={(v) => `${v.toFixed(0)}%`} />
             </ChartCard>
-            <ChartCard title='Memori'>
+            <ChartCard title={`RAM ${memory.toFixed(0)} MiB`}>
                 <AreaChart data={model.memory.points} series={one} live={live} windowMs={windowMs} suggestedMax={model.memory.limit} tickFormatter={(v) => `${v} MiB`} />
             </ChartCard>
-            <div className='min-w-0 md:col-span-2'>
-                <ChartCard title='Jaringan (warna 1 keluar, warna 2 masuk)'>
+            <div className='min-w-0 col-span-2'>
+                <ChartCard title='Jaringan'>
                     <AreaChart data={model.network.points} series={two} live={live} windowMs={windowMs} tickFormatter={bytesToString} />
                 </ChartCard>
             </div>

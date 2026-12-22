@@ -22,16 +22,6 @@ export default function Shell({ model, children }: ViewProps<'layout.app'>) {
     return (
         <div className='min-h-dvh lg:flex'>
             <SpinnerOverlay visible={model.signingOut} fixed />
-            <button
-                type='button'
-                aria-expanded={open}
-                aria-controls='sidebar'
-                onClick={() => setOpen(!open)}
-                className={cn(item, 'm-2 lg:hidden')}
-            >
-                <Menu className='size-4' aria-hidden />
-                Menu
-            </button>
             <aside
                 id='sidebar'
                 className={cn(
@@ -55,6 +45,17 @@ export default function Shell({ model, children }: ViewProps<'layout.app'>) {
             </aside>
             <div className='flex min-w-0 flex-1 flex-col'>
                 <header className='sticky top-0 z-10 flex h-14 items-center gap-2 border-b border-border bg-background/90 px-4 backdrop-blur'>
+            <button
+                type='button'
+                aria-expanded={open}
+                aria-controls='sidebar'
+                aria-label='Menu'
+                onClick={() => setOpen(!open)}
+                className={cn(item, 'shrink-0 lg:hidden')}
+            >
+                <Menu className='size-4' aria-hidden />
+            </button>
+
                     <View name='app.search' className={cn(item, 'w-full max-w-xs border border-border')} />
                     <div className='ml-auto flex items-center gap-1'>
                         {setScheme && (

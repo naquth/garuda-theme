@@ -1,4 +1,5 @@
 @import '@pterodactyl/sdk/theme-entry.css';
+@source './';
 
 :root {
     --radius: 0.625rem;

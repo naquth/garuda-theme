@@ -7,8 +7,10 @@ SRC="$HERE/.panel-$TAG"
 [ -d "$SRC" ] || git clone --depth 1 --branch "$TAG" https://github.com/pterodactyl/panel.git "$SRC"
 cd "$SRC"
 [ -d node_modules ] || npx -y npm@11 ci
+sed -i "s#^/extensions/$##" .gitignore
+node scripts/generate-core-classes.mjs
 rm -rf extensions/garuda; mkdir -p extensions/garuda
-cp -r "$HERE/garuda/"{extension.json,package.json,vite.config.mjs,tsconfig.json,src} extensions/garuda/
+cp -r "$HERE/garuda/"{extension.json,package.json,vite.config.mjs,tsconfig.json,postcss.config.mjs,src} extensions/garuda/
 cd extensions/garuda
 npx -y npm@11 install
 npm run typecheck
