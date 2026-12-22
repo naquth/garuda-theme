@@ -35,19 +35,18 @@ export default function Shell({ model, children }: ViewProps<'layout.app'>) {
             <aside
                 id='sidebar'
                 className={cn(
-                    'flex-col gap-6 border-r border-border bg-sidebar p-3 lg:sticky lg:top-0 lg:flex lg:h-dvh lg:w-sidebar lg:shrink-0 lg:overflow-y-auto',
+                    'flex-col gap-6 rounded-2xl border border-border bg-sidebar p-3 lg:sticky lg:top-3 lg:flex lg:m-3 lg:mr-0 lg:h-[calc(100dvh-1.5rem)] lg:w-sidebar lg:shrink-0 lg:overflow-y-auto',
                     open ? 'flex' : 'hidden'
                 )}
             >
                 <PanelLink destination={{ to: '/' }} className='flex h-10 items-center px-3 font-semibold no-underline'>
                     {brand.logoUrl ? <img src={brand.logoUrl} alt={brand.name} className='h-8 w-auto' /> : brand.name}
                 </PanelLink>
-                <nav aria-label='Main' className='flex flex-col gap-1'>
+                <nav aria-label='Main' className='flex gap-1 border-b border-border pb-3'>
                     <Slot name='nav.items.before' />
                     {model.links.map((link) => (
-                        <PanelLink key={link.id} destination={link.destination} exact={link.exact} className={item}>
+                        <PanelLink key={link.id} destination={link.destination} exact={link.exact} className={item} aria-label={link.label} title={link.label}>
                             <NamedIcon name={link.icon} size={16} aria-hidden />
-                            {link.label}
                         </PanelLink>
                     ))}
                     <Slot name='nav.items.after' />
