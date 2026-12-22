@@ -20,7 +20,7 @@ export default function ConsolePage({ model, active, className }: ViewProps<'pag
                 <div className='flex min-w-0 overflow-hidden rounded-2xl border border-border'>
                     <View name='server.terminal' />
                 </div>
-                <View name='server.graphs' />
+                <View name='server.stats' className='monitor' />
             </div>
             <Slot name='server.console.after' data={model.server} />
             {model.features.map((name) => (
