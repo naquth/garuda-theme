@@ -6,9 +6,9 @@ const btn = 'rounded-lg border border-border px-3 py-1.5 text-sm disabled:opacit
 export default function ServerList({ model }: ViewProps<'dashboard.serverList'>) {
     const { totals, pagination, scope, actions } = model;
     const stats = [
-        ['Total server', totals.servers],
-        ['Berjalan (halaman ini)', totals.runningOnPage],
-        ['Mati (halaman ini)', totals.offlineOnPage],
+        ['Total', totals.servers],
+        ['Berjalan', totals.runningOnPage],
+        ['Mati', totals.offlineOnPage],
     ] as const;
 
     return (
@@ -22,23 +22,30 @@ export default function ServerList({ model }: ViewProps<'dashboard.serverList'>)
                     </button>
                 )}
             </div>
-            <dl className='grid gap-3 sm:grid-cols-[2fr_1fr_1fr]'>
+            <dl className='grid grid-cols-3 gap-3'>
                 {stats.map(([label, value]) => (
-                    <div key={label} className='rounded-2xl border border-border bg-card p-5'>
-                        <dt className='text-sm text-muted-foreground'>{label}</dt>
-                        <dd className='mt-2 text-3xl font-semibold tabular-nums'>{value}</dd>
+                    <div key={label} className='rounded-xl border border-border bg-card p-3 sm:p-4'>
+                        <dt className='text-xs text-muted-foreground sm:text-sm'>{label}</dt>
+                        <dd className='mt-1 text-2xl font-semibold tabular-nums'>{value}</dd>
                     </div>
                 ))}
             </dl>
             {model.loading && <p className='text-muted-foreground'>Memuat server…</p>}
             {!model.loading && model.servers.length === 0 && <p className='text-muted-foreground'>Belum ada server.</p>}
-            <div className='grid grid-cols-1 gap-4 md:grid-cols-2'>
+            {/* Pengelompokan memakai CSS: status tiap server baru diketahui di dalam kartunya (data-group). */}
+            <div className='group/list grid grid-cols-1 gap-2 lg:grid-cols-2'>
+                <h2 className='order-1 col-span-full mt-2 hidden text-sm font-medium text-warning group-has-[[data-group=alert]]/list:block'>
+                    Perlu perhatian
+                </h2>
+                <h2 className='order-3 col-span-full mt-2 hidden text-sm font-medium text-primary group-has-[[data-group=ok]]/list:block'>
+                    Normal
+                </h2>
                 {model.servers.map(({ server, ...card }) => (
-                    <div key={card.uuid} className='min-w-0'>
+                    <div key={card.uuid} className='order-4 min-w-0 has-[[data-group=alert]]:order-2'>
                         <Slot name='dashboard.serverRow.before' data={server} />
                         <PanelLink
                             destination={{ to: '/server/$id', params: { id: card.identifier } }}
-                            className='block h-full rounded-2xl border border-border bg-card p-5 no-underline text-foreground hover:border-primary'
+                            className='block rounded-lg border border-l-4 border-border border-l-primary bg-card px-4 py-3 no-underline text-foreground hover:bg-foreground/5 has-[[data-group=alert]]:border-l-warning'
                         >
                             <View name='dashboard.serverCard' server={server} />
                         </PanelLink>
