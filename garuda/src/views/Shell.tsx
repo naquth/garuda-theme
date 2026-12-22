@@ -5,8 +5,8 @@ import { Main, Slot, View, type ViewProps } from '@pterodactyl/sdk/theme';
 import AreaNav from './AreaNav';
 
 const item = [
-    'flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-muted-foreground no-underline',
-    'hover:bg-popover hover:text-foreground data-[status=active]:bg-primary/10 data-[status=active]:shadow-[inset_3px_0_0_var(--primary)] data-[status=active]:text-foreground',
+    'flex items-center gap-3 rounded-md px-3 py-1.5 text-sm text-muted-foreground no-underline',
+    'hover:bg-foreground/5 hover:text-foreground data-[status=active]:bg-primary/10 data-[status=active]:font-medium data-[status=active]:text-foreground',
 ].join(' ');
 
 /** A sidebar beside the page on large screens, and a drawer behind a menu button below them. */
@@ -35,7 +35,7 @@ export default function Shell({ model, children }: ViewProps<'layout.app'>) {
             <aside
                 id='sidebar'
                 className={cn(
-                    'flex-col gap-4 bg-sidebar p-4 lg:sticky lg:top-0 lg:flex lg:h-dvh lg:w-sidebar lg:shrink-0 lg:overflow-y-auto',
+                    'flex-col gap-6 border-r border-border bg-sidebar p-3 lg:sticky lg:top-0 lg:flex lg:h-dvh lg:w-sidebar lg:shrink-0 lg:overflow-y-auto',
                     open ? 'flex' : 'hidden'
                 )}
             >
@@ -53,27 +53,30 @@ export default function Shell({ model, children }: ViewProps<'layout.app'>) {
                     <Slot name='nav.items.after' />
                 </nav>
                 <AreaNav area={model.area} />
-                <View name='app.search' className={item} />
-                <div className='mt-auto flex items-center gap-2'>
-                    <Avatar name={user.uuid} size={28} />
-                    <span className='min-w-0 flex-1 truncate text-sm'>{user.username}</span>
-                    {/* setScheme is null unless the theme offers both schemes. */}
-                    {setScheme && (
-                        <button
-                            type='button'
-                            aria-label={scheme === 'dark' ? 'Use the light scheme' : 'Use the dark scheme'}
-                            onClick={() => setScheme(scheme === 'dark' ? 'light' : 'dark')}
-                            className={item}
-                        >
-                            <SchemeIcon className='size-4' aria-hidden />
-                        </button>
-                    )}
-                    <button type='button' aria-label='Sign out' onClick={model.signOut} className={item}>
-                        <LogOut className='size-4' aria-hidden />
-                    </button>
-                </div>
             </aside>
-            <Main className='min-w-0 flex-1'>{children}</Main>
+            <div className='flex min-w-0 flex-1 flex-col'>
+                <header className='sticky top-0 z-10 flex h-14 items-center gap-2 border-b border-border bg-background/90 px-4 backdrop-blur'>
+                    <View name='app.search' className={cn(item, 'w-full max-w-xs border border-border')} />
+                    <div className='ml-auto flex items-center gap-1'>
+                        {setScheme && (
+                            <button
+                                type='button'
+                                aria-label={scheme === 'dark' ? 'Mode terang' : 'Mode gelap'}
+                                onClick={() => setScheme(scheme === 'dark' ? 'light' : 'dark')}
+                                className={item}
+                            >
+                                <SchemeIcon className='size-4' aria-hidden />
+                            </button>
+                        )}
+                        <Avatar name={user.uuid} size={28} />
+                        <span className='hidden text-sm sm:block'>{user.username}</span>
+                        <button type='button' aria-label='Keluar' onClick={model.signOut} className={item}>
+                            <LogOut className='size-4' aria-hidden />
+                        </button>
+                    </div>
+                </header>
+                <Main className='min-w-0 flex-1'>{children}</Main>
+            </div>
         </div>
     );
 }

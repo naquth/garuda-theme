@@ -12,8 +12,8 @@ import {
 type Area = AccountArea | ServerArea | AdminArea;
 
 const link = [
-    'flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-muted-foreground no-underline',
-    'hover:bg-popover hover:text-foreground data-[status=active]:bg-primary/10 data-[status=active]:shadow-[inset_3px_0_0_var(--primary)] data-[status=active]:text-foreground',
+    'flex items-center gap-3 rounded-md px-3 py-1.5 text-sm text-muted-foreground no-underline',
+    'hover:bg-foreground/5 hover:text-foreground data-[status=active]:bg-primary/10 data-[status=active]:font-medium data-[status=active]:text-foreground',
 ].join(' ');
 
 /** The slots of the area's navigation, which its own layout would render if it drew the navigation. */

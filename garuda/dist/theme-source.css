@@ -1,15 +1,44 @@
 /* This theme's own stylesheet, without the panel's: the build of a theme that extends it imports it. */
 :root {
-    --primary: var(--garuda-accent, #e8b44c);
-    --primary-foreground: #14122b;
+    --radius: 0.625rem;
+    --layout-content-width: 76rem;
+    --layout-sidebar-width: 15rem;
+    --primary: var(--garuda-accent, #2f7565);
+    --primary-foreground: #ffffff;
     --ring: var(--primary);
-    --radius: 0.5rem;
+    font-family: Inter, ui-sans-serif, system-ui, sans-serif;
 }
 
 .dark {
-    --background: #121128;
-    --card: #1c1a3a;
-    --popover: #262350;
-    --sidebar: #0c0b1d;
-    --border: #312e5c;
+    --background: #15181c;
+    --foreground: #e8eaed;
+    --card: #1b1f24;
+    --card-foreground: #e8eaed;
+    --popover: #22272d;
+    --popover-foreground: #e8eaed;
+    --muted-foreground: #99a1ac;
+    --sidebar: #181b20;
+    --border: #2a3037;
+}
+
+.light {
+    --background: #f7f8f9;
+    --foreground: #1b1f24;
+    --card: #ffffff;
+    --card-foreground: #1b1f24;
+    --popover: #ffffff;
+    --popover-foreground: #1b1f24;
+    --muted: #eef0f2;
+    --muted-foreground: #5d6670;
+    --secondary: #eef0f2;
+    --secondary-foreground: #1b1f24;
+    --accent-foreground: #1b1f24;
+    --sidebar: #ffffff;
+    --border: #e3e6e9;
+    --input: #d5dade;
+}
+
+[data-ui='card'] {
+    border: 1px solid var(--border);
+    box-shadow: none;
 }

@@ -1,3 +1,4 @@
+--border
 --force
 --garuda-accent
 --primary
@@ -128,11 +129,13 @@ assertion-error
 asynckit
 at
 axios
+backdrop-blur
 badge
 before
 behind
 below
 beside
+bg-background/90
 bg-sidebar
 bin
 bin/bin.js
@@ -143,8 +146,10 @@ bin/pterodactyl-theme.mjs
 bin/tsc
 bin/tsserver
 bin/vite.js
-biru
-both
+border
+border-b
+border-border
+border-r
 bufferutil
 build
 bundleDependencies
@@ -177,7 +182,7 @@ darwin
 dashboard
 data
 data-[status=active]:bg-primary/10
-data-[status=active]:shadow-[inset_3px_0_0_var(--primary)]
+data-[status=active]:font-medium
 data-[status=active]:text-foreground
 data-urls
 date-fns
@@ -235,8 +240,9 @@ funding
 gap-1
 gap-2
 gap-3
-gap-4
+gap-6
 garuda
+gelap
 get-intrinsic
 get-proto
 github
@@ -244,6 +250,7 @@ glibc
 gopd
 graceful-fs
 h-10
+h-14
 h-8
 happy-dom
 has-symbols
@@ -251,7 +258,7 @@ has-tostringtag
 hasInstallScript
 hasown
 hidden
-hover:bg-popover
+hover:bg-foreground/5
 hover:text-foreground
 html-encoding-sniffer
 http-proxy-agent
@@ -323,8 +330,8 @@ lucide-react
 lz-string
 m-2
 magic-string
-malam
 math-intrinsics
+max-w-xs
 menu
 mime-db
 mime-types
@@ -332,12 +339,12 @@ min-h-dvh
 min-w-0
 mini-svg-data-uri
 mjs
+ml-auto
 module
 moduleResolution
 more
 ms
 msw
-mt-auto
 musl
 name
 nanoid
@@ -471,11 +478,9 @@ node_modules/why-is-node-running
 node_modules/ws
 node_modules/xml-name-validator
 node_modules/xmlchars
-null
 nwsapi
 obug
 of
-offers
 on
 onClick
 one
@@ -486,9 +491,8 @@ optional
 optionalDependencies
 or
 os
-out
 own
-p-4
+p-3
 p:extension:doctor
 p:extension:pack
 p:extension:types
@@ -515,7 +519,8 @@ private
 pterodactyl-theme
 punycode
 px-3
-py-2
+px-4
+py-1.5
 react
 react-dom
 react-is
@@ -526,7 +531,7 @@ reselect
 resolved
 return
 rolldown
-rounded-lg
+rounded-md
 rrweb-cssom
 run
 running
@@ -589,6 +594,7 @@ size-4
 skipLibCheck
 slots
 sm
+sm:block
 sonner
 source-map-js
 spec-conformant
@@ -598,6 +604,7 @@ src/theme.tsx
 stackback
 state
 std-env
+sticky
 strict
 stylesheet
 stylus
@@ -608,6 +615,7 @@ symbol-tree
 tailwindcss
 tapable
 target
+terang
 terser
 test
 test:watch
@@ -626,6 +634,7 @@ tldts-core
 to
 token
 tone
+top-0
 tough-cookie
 tr46
 true
@@ -641,7 +650,6 @@ typescript
 ui
 undici-types
 unknown
-unless
 url
 use-sync-external-store
 usePanelLocation
@@ -655,6 +663,7 @@ vite
 vite/client
 vitest
 w-auto
+w-full
 w3c-xmlserializer
 wasm32
 webidl-conversions
@@ -671,3 +680,4 @@ x64
 xml-name-validator
 xmlchars
 yaml
+z-10

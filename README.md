@@ -1,9 +1,9 @@
 # Garuda, tema Pterodactyl 2.0
 
-Sidebar, latar biru malam, aksen emas. Dibuat untuk Panel v2.0.0.
+Minimalis: sidebar ramping, bilah atas, mode terang dan gelap. Dibuat untuk Panel v2.0.0.
 
 ## Pasang (di server panel)
-    git clone https://github.com/USERNAME/garuda-theme.git
+    git clone https://github.com/naquth/garuda-theme.git
     sudo bash garuda-theme/install.sh
 
 ## Ubah desain
