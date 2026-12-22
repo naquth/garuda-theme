@@ -26,6 +26,9 @@ export default function ServerLayout({ model, children }: ViewProps<'layout.serv
                             <View name='server.power' />
                         </div>
                     </div>
+                    <div className='border-t border-border px-4 py-3'>
+                        <View name='server.stats' />
+                    </div>
                     <nav aria-label='Server' className='flex gap-1 overflow-x-auto border-t border-border p-2'>
                         <Slot name='server.navigation.before' data={model.server} />
                         <Navigation items={items}>

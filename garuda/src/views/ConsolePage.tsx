@@ -17,7 +17,6 @@ export default function ConsolePage({ model, active, className }: ViewProps<'pag
             )}
             <Slot name='server.console.before' data={model.server} />
             <div className='flex min-w-0 flex-col gap-3'>
-                <View name='server.stats' />
                 <div className='flex min-w-0 overflow-hidden rounded-2xl border border-border'>
                     <View name='server.terminal' />
                 </div>

@@ -11,7 +11,7 @@ export default function Stats({ model, className }: ViewProps<'server.stats'>) {
     ] as const;
 
     return (
-        <dl className={cn('flex flex-wrap gap-x-8 gap-y-2 px-1 text-sm', className)}>
+        <dl className={cn('flex flex-wrap gap-x-6 gap-y-1 px-1 text-sm', className)}>
             {items.map(([label, value]) => (
                 <div key={label} className='flex min-w-0 gap-2'>
                     <dt className='text-muted-foreground'>{label}</dt>
