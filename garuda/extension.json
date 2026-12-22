@@ -1,0 +1,18 @@
+{
+    "id": "garuda",
+    "type": "theme",
+    "name": "Garuda",
+    "version": "1.0.0",
+    "requires": { "panel": "^2.0.0", "sdk": "^2.0" },
+    "description": "Tema sidebar biru malam dan emas.",
+    "icon": "palette",
+    "ui": { "entry": "dist/client.js" },
+    "theme": {
+        "extends": "classic",
+        "stylesheet": "dist/theme.css",
+        "schemes": ["dark"],
+        "settings": {
+            "accent": { "type": "color", "label": "Accent", "default": "#e8b44c", "token": "--garuda-accent" }
+        }
+    }
+}

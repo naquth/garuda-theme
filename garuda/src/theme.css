@@ -1,0 +1,16 @@
+@import '@pterodactyl/sdk/theme-entry.css';
+
+:root {
+    --primary: var(--garuda-accent, #e8b44c);
+    --primary-foreground: #14122b;
+    --ring: var(--primary);
+    --radius: 0.5rem;
+}
+
+.dark {
+    --background: #121128;
+    --card: #1c1a3a;
+    --popover: #262350;
+    --sidebar: #0c0b1d;
+    --border: #312e5c;
+}
