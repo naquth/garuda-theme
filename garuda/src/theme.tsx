@@ -14,7 +14,7 @@ export default defineTheme({
         'page.server.console': lazyView(() => import('./views/ConsolePage')),
         'server.stats': lazyView(() => import('./views/Stats')),
         'server.graphs': lazyView(() => import('./views/Graphs')),
-        'layout.server': AreaLayout,
+        'layout.server': lazyView(() => import('./views/ServerLayout')),
         'layout.account': AreaLayout,
         'layout.admin': AreaLayout,
     },

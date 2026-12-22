@@ -148,10 +148,13 @@ beside
 bg-background/90
 bg-card
 bg-destructive
+bg-linear-to-r
 bg-muted
+bg-muted-foreground
 bg-primary
 bg-primary/10
 bg-sidebar
+bg-success
 bg-warning
 bin
 bin/bin.js
@@ -166,6 +169,7 @@ block
 border
 border-b
 border-border
+border-t
 btn
 bufferutil
 build
@@ -207,9 +211,11 @@ dark
 darwin
 dashboard
 data
+data-[status=active]:bg-primary
 data-[status=active]:bg-primary/10
 data-[status=active]:font-medium
 data-[status=active]:text-foreground
+data-[status=active]:text-primary-foreground
 data-urls
 dataKey
 date-fns
@@ -225,6 +231,7 @@ destination
 detect-libc
 dev
 devDependencies
+diketahui
 dipindahkan
 disabled
 disabled:opacity-40
@@ -257,7 +264,6 @@ fixed
 flex
 flex-1
 flex-col
-flex-wrap
 follow-redirects
 font-medium
 font-semibold
@@ -266,6 +272,7 @@ form-data
 format
 freebsd
 from
+from-primary/25
 fsevents
 function
 function-bind
@@ -399,6 +406,7 @@ magic-string
 maintenance
 math-intrinsics
 max-w-xs
+mb-3
 mb-4
 mb-6
 md:col-span-2
@@ -426,6 +434,7 @@ msw
 mt-1
 mt-2
 mt-3
+mt-4
 musl
 my-6
 name
@@ -576,14 +585,18 @@ optional
 optionalDependencies
 or
 orang
+order-first
 os
 others
 overflow-hidden
+overflow-x-auto
 own
 p-12
+p-2
 p-3
 p-4
 p-5
+p-6
 p:extension:doctor
 p:extension:pack
 p:extension:types
@@ -619,6 +632,7 @@ px-4
 py-1
 py-1.5
 py-10
+py-2
 react
 react-dom
 react-is
@@ -631,6 +645,7 @@ resolved
 return
 rolldown
 rounded-2xl
+rounded-3xl
 rounded-full
 rounded-lg
 rounded-md
@@ -698,16 +713,17 @@ sha512-r9deDe9p5FJUPZAk3A59wGH7Ii9YrjjWw0jmw/liSbHl2CHiyXj6FcDXDu2K3TjVAXqiJdaw3
 sha512-toOSoqN6d51Wjf1aOFJYcoVv1aND9rj/CwjLU0Vz40oDuSpWDayCeKe4JpL5NL0WdFvoOOCI3BRo69HahjbR1A
 sha512-xAg7SOnEhrm5zI3puOOKyy1OMcMlIJZYNJY7xLBwSze0UjhPLnWfj2GF2EpT0jmzaJKIWKHLsaSSajf35bcYnA
 sha512-ymbA7PTXmWQPAxCnw6FyOzsQuUQih6RbA0SE3hUIVitjIbgR0uni2RBg/hmCs5TiPJlQTidtDfwK6DRUrb7zRw
+shrink-0
 sidebar
 siginfo
 size
+size-2.5
 size-4
 skipLibCheck
 slots
 sm
 sm:block
 sm:grid-cols-[2fr_1fr_1fr]
-sm:w-72
 sonner
 source-map-js
 spec-conformant
@@ -728,6 +744,7 @@ sugarss
 suggestedMax
 supports-color
 symbol-tree
+tab
 tabular-nums
 tailwindcss
 tanpa
@@ -752,6 +769,7 @@ tgz
 the
 theme
 tickFormatter
+tidak
 tidelift
 tinybench
 tinyexec
@@ -761,6 +779,7 @@ title
 tldts
 tldts-core
 to
+to-transparent
 token
 tone
 top-0
@@ -818,6 +837,9 @@ windowMs
 would
 ws
 x64
+xl:grid-cols-1
+xl:grid-cols-[minmax(0,1fr)_19rem]
+xl:order-last
 xml-name-validator
 xmlchars
 yaml

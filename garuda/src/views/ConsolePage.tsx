@@ -17,21 +17,20 @@ export default function ConsolePage({ model, active, className }: ViewProps<'pag
                 </Alert>
             )}
             <Slot name='server.console.before' data={model.server} />
-            <div className='flex flex-col gap-4'>
-                <header className={`${panel} flex flex-wrap items-center justify-between gap-4`}>
-                    <div className='min-w-0 flex-1'>
-                        <h1 className='truncate text-2xl font-semibold tracking-tight'>{model.name}</h1>
-                        <p className='truncate text-sm text-muted-foreground'>{model.description}</p>
+            <div className='grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1fr)_19rem]'>
+                <div className='flex min-w-0 flex-col gap-4'>
+                    <div className='flex min-w-0 overflow-hidden rounded-2xl border border-border'>
+                        <View name='server.terminal' />
                     </div>
-                    <div className='w-full sm:w-72'>
+                    <View name='server.graphs' />
+                </div>
+                <aside className='order-first flex min-w-0 flex-col gap-3 xl:order-last'>
+                    <div className={panel}>
+                        <p className='mb-3 text-sm text-muted-foreground'>{model.description || 'Kontrol server'}</p>
                         <View name='server.power' />
                     </div>
-                </header>
-                <View name='server.stats' className='grid grid-cols-2 gap-3 lg:grid-cols-4' />
-                <div className='flex min-w-0'>
-                    <View name='server.terminal' />
-                </div>
-                <View name='server.graphs' />
+                    <View name='server.stats' className='grid-cols-2 lg:grid-cols-4 xl:grid-cols-1' />
+                </aside>
             </div>
             <Slot name='server.console.after' data={model.server} />
             {model.features.map((name) => (

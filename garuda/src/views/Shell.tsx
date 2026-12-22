@@ -51,7 +51,7 @@ export default function Shell({ model, children }: ViewProps<'layout.app'>) {
                     ))}
                     <Slot name='nav.items.after' />
                 </nav>
-                <AreaNav area={model.area} />
+                {model.area.kind !== 'server' && <AreaNav area={model.area} />}
             </aside>
             <div className='flex min-w-0 flex-1 flex-col'>
                 <header className='sticky top-0 z-10 flex h-14 items-center gap-2 border-b border-border bg-background/90 px-4 backdrop-blur'>
