@@ -43,3 +43,19 @@
     border: 1px solid var(--border);
     box-shadow: none;
 }
+
+/* Gaya bersama untuk file manager, admin, dan halaman lain */
+[data-ui='list-row'] {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+[data-ui='button'],
+[data-ui='input'] {
+    border-radius: var(--radius);
+    box-shadow: none;
+}
+
+[data-ui='dialog'][data-part='backdrop'] {
+    backdrop-filter: blur(6px);
+}
